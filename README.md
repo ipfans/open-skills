@@ -85,6 +85,30 @@ In Claude Code, invoke a bundled skill directly, for example:
 
 Use the flow step by step: `vision-strategy` → `okr-generator` → `roadmap-generator`. Use `okr-review` and `roadmap-review` to audit existing artifacts.
 
+### skill-optimizer
+
+Diagnose and optimize existing skills for predictability using writing-great-skills principles.
+
+| Skill | Description |
+|-------|-------------|
+| `optimize-skill` | Read a skill + references, diagnose failure modes (sprawl, duplication, sediment, no-ops, premature completion), and rewrite for predictability |
+
+**Usage** (after installing):
+
+In Codex, invoke the `skill-optimizer` plugin with `@`:
+
+```text
+Use @skill-optimizer to optimize this skill.
+```
+
+In Claude Code, invoke the skill directly:
+
+```shell
+/skill-optimizer:optimize-skill path/to/skill/directory
+```
+
+Pass `--apply` to write optimized files directly instead of reviewing first.
+
 ## Structure
 
 ```
@@ -102,18 +126,25 @@ open-skills/
 │   │   │   └── plugin.json
 │   │   └── skills/
 │   │       └── user-story/
-│   └── product-strategy/          # Strategy & OKR toolkit
+│   ├── product-strategy/          # Strategy & OKR toolkit
+│   │   ├── .codex-plugin/
+│   │   │   └── plugin.json
+│   │   ├── .claude-plugin/
+│   │   │   └── plugin.json
+│   │   └── skills/
+│   │       ├── vision-strategy/
+│   │       ├── okr-generator/
+│   │       ├── roadmap-generator/
+│   │       ├── strategy-full/
+│   │       ├── okr-review/
+│   │       └── roadmap-review/
+│   └── skill-optimizer/           # Skill optimization toolkit
 │       ├── .codex-plugin/
 │       │   └── plugin.json
 │       ├── .claude-plugin/
 │       │   └── plugin.json
 │       └── skills/
-│           ├── vision-strategy/
-│           ├── okr-generator/
-│           ├── roadmap-generator/
-│           ├── strategy-full/
-│           ├── okr-review/
-│           └── roadmap-review/
+│           └── optimize-skill/
 └── README.md
 ```
 

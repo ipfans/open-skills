@@ -27,6 +27,17 @@
       },
       "keywords": ["okr", "roadmap", "product-strategy", "now-next-later", "vision", "quarterly-planning"],
       "category": "product-management"
+    },
+    {
+      "name": "skill-optimizer",
+      "source": "./plugins/skill-optimizer",
+      "description": "Optimize existing skills for predictability — diagnose sprawl, duplication, sediment, no-ops, and premature completion, then rewrite following writing-great-skills principles.",
+      "version": "0.1.0",
+      "author": {
+        "name": "ipfans"
+      },
+      "keywords": ["skill-authoring", "optimization", "predictability", "pruning"],
+      "category": "developer-tools"
     }
   ]
 }
