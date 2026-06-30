@@ -34,20 +34,50 @@ Product management toolkit for agile teams.
 
 Or just ask Claude to "write user stories for [your feature]" — the skill activates automatically.
 
+### product-strategy
+
+Vision → Strategy → OKRs → Now-Next-Later Roadmap toolkit.
+
+| Skill | Description |
+|-------|-------------|
+| `vision-strategy` | Interactive discovery interview to define or refine company/product Vision and Strategy |
+| `okr-generator` | Generate outcome-oriented OKRs from Vision, Strategy, and business context |
+| `roadmap-generator` | Generate a Now-Next-Later roadmap from OKRs, organized by value themes |
+| `strategy-full` | One-shot: OKRs + Now-Next-Later Roadmap + execution recommendations in a single pass |
+| `okr-review` | Audit existing OKRs for anti-patterns (task-as-KR, vanity metrics, missing baselines) |
+| `roadmap-review` | Audit existing roadmaps for anti-patterns (feature lists, missing OKR linkage, scope creep) |
+
+**Usage** (after installing):
+
+```shell
+/plugin install product-strategy@open-skills
+/product-strategy:strategy-full
+```
+
+Or use step by step: `vision-strategy` → `okr-generator` → `roadmap-generator`. Use `okr-review` and `roadmap-review` to audit existing artifacts.
+
 ## Structure
 
 ```
 open-skills/
 ├── .claude-plugin/
-│   └── marketplace.json       # Marketplace catalog
+│   └── marketplace.json           # Marketplace catalog
 ├── plugins/
-│   └── pm-tools/              # PM toolkit plugin
+│   ├── pm-tools/                  # PM toolkit plugin
+│   │   ├── .claude-plugin/
+│   │   │   └── plugin.json
+│   │   └── skills/
+│   │       └── user-story/
+│   └── product-strategy/          # Strategy & OKR toolkit
 │       ├── .claude-plugin/
-│       │   └── plugin.json    # Plugin manifest
+│       │   └── plugin.json
 │       └── skills/
-│           └── user-story/    # User story writing skill
-│               ├── SKILL.md
-│               └── references/
+│           ├── vision-strategy/
+│           ├── okr-generator/
+│           ├── roadmap-generator/
+│           ├── strategy-full/
+│           ├── okr-review/
+│           └── roadmap-review/
 └── README.md
 ```
 

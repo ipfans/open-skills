@@ -1,0 +1,10 @@
+{
+  "name": "product-strategy",
+  "version": "0.1.0",
+  "description": "Vision → Strategy → OKRs → Now-Next-Later Roadmap toolkit. Generate outcome-oriented OKRs, build value-driven roadmaps, and review existing strategy artifacts for anti-patterns.",
+  "author": {
+    "name": "ipfans",
+    "email": "ipfanscn@gmail.com"
+  },
+  "keywords": ["okr", "roadmap", "product-strategy", "now-next-later", "vision", "quarterly-planning"]
+}

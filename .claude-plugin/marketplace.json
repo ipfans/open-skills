@@ -16,6 +16,17 @@
       },
       "keywords": ["agile", "user-stories", "product-management", "scrum", "invest"],
       "category": "product-management"
+    },
+    {
+      "name": "product-strategy",
+      "source": "./plugins/product-strategy",
+      "description": "Vision → Strategy → OKRs → Now-Next-Later Roadmap toolkit. Generate outcome-oriented OKRs, build value-driven roadmaps, and review existing strategy artifacts for anti-patterns.",
+      "version": "0.1.0",
+      "author": {
+        "name": "ipfans"
+      },
+      "keywords": ["okr", "roadmap", "product-strategy", "now-next-later", "vision", "quarterly-planning"],
+      "category": "product-management"
     }
   ]
 }

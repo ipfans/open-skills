@@ -1,0 +1,1 @@
+../../okr-generator/references/okr-patterns.md
