@@ -1,6 +1,6 @@
 # product-strategy
 
-Vision → Strategy → OKRs → Now-Next-Later Roadmap toolkit for Claude Code.
+Vision → Strategy → OKRs → Now-Next-Later Roadmap toolkit for Codex and Claude Code.
 
 ## Skills
 
@@ -23,6 +23,15 @@ Use these in sequence with human review between each step:
 
 ## Installation
 
+Codex:
+
+```shell
+codex plugin marketplace add ipfans/open-skills
+codex plugin add product-strategy@open-skills
+```
+
+Claude Code:
+
 ```shell
 /plugin marketplace add ipfans/open-skills
 /plugin install product-strategy@open-skills
@@ -30,30 +39,41 @@ Use these in sequence with human review between each step:
 
 ## Usage
 
+In Codex, invoke the plugin or a bundled skill with `@`, or describe what you need naturally.
+
 Step-by-step pipeline:
 
-```shell
-/product-strategy:vision-strategy
-# review and confirm → then:
-/product-strategy:okr-generator
-# review and confirm → then:
-/product-strategy:roadmap-generator
+```text
+Use @product-strategy to define vision and strategy.
+Use @product-strategy to generate OKRs from this strategy.
+Use @product-strategy to build a Now-Next-Later roadmap from these OKRs.
 ```
 
 One-shot (all at once):
 
-```shell
-/product-strategy:strategy-full
+```text
+Use @product-strategy to create the full strategy deliverable.
 ```
 
 Review existing artifacts:
 
+```text
+Use @product-strategy to review these OKRs.
+Use @product-strategy to review this roadmap.
+```
+
+In Claude Code, invoke bundled skills directly:
+
 ```shell
+/product-strategy:vision-strategy
+/product-strategy:okr-generator
+/product-strategy:roadmap-generator
+/product-strategy:strategy-full
 /product-strategy:okr-review
 /product-strategy:roadmap-review
 ```
 
-Or describe what you need naturally — skills activate on phrases like "write OKRs", "create a roadmap", "review my OKRs", etc.
+Or describe what you need naturally in either agent — skills activate on phrases like "write OKRs", "create a roadmap", "review my OKRs", etc.
 
 ## Key Principles
 
@@ -63,6 +83,16 @@ Or describe what you need naturally — skills activate on phrases like "write O
 - **Bilingual output.** All skills detect input language and produce output in English or Chinese accordingly.
 
 ## Local Testing
+
+Codex:
+
+```shell
+tmpdir=$(mktemp -d)
+CODEX_HOME="$tmpdir" codex plugin marketplace add . --json
+CODEX_HOME="$tmpdir" codex plugin add product-strategy@open-skills --json
+```
+
+Claude Code:
 
 ```shell
 claude --plugin-dir ./plugins/product-strategy

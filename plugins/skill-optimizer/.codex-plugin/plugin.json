@@ -1,0 +1,34 @@
+{
+  "name": "skill-optimizer",
+  "version": "0.1.0",
+  "description": "Optimize existing skills for predictability — diagnose sprawl, duplication, sediment, no-ops, and premature completion, then rewrite following writing-great-skills principles.",
+  "author": {
+    "name": "ipfans",
+    "email": "ipfanscn@gmail.com",
+    "url": "https://github.com/ipfans"
+  },
+  "homepage": "https://github.com/ipfans/open-skills",
+  "repository": "https://github.com/ipfans/open-skills",
+  "license": "MIT",
+  "keywords": ["skill-authoring", "optimization", "predictability", "pruning"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Skill Optimizer",
+    "shortDescription": "Diagnose and rewrite skills for predictability.",
+    "longDescription": "Skill Optimizer reads an existing skill and its references, diagnoses failure modes (sprawl, duplication, sediment, no-ops, premature completion), and rewrites following writing-great-skills principles — tightening expression without changing scope.",
+    "developerName": "ipfans",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/ipfans/open-skills",
+    "defaultPrompt": [
+      "Optimize this skill for predictability.",
+      "Diagnose failure modes in this skill.",
+      "Rewrite this skill following writing-great-skills principles."
+    ],
+    "screenshots": []
+  }
+}
