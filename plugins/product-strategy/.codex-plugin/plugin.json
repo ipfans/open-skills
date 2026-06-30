@@ -1,0 +1,40 @@
+{
+  "name": "product-strategy",
+  "version": "0.1.0",
+  "description": "Vision to Strategy to OKRs to Now-Next-Later Roadmap toolkit. Generate outcome-oriented OKRs, build value-driven roadmaps, and review existing strategy artifacts for anti-patterns.",
+  "author": {
+    "name": "ipfans",
+    "email": "ipfanscn@gmail.com",
+    "url": "https://github.com/ipfans"
+  },
+  "homepage": "https://github.com/ipfans/open-skills",
+  "repository": "https://github.com/ipfans/open-skills",
+  "license": "MIT",
+  "keywords": [
+    "okr",
+    "roadmap",
+    "product-strategy",
+    "now-next-later",
+    "vision",
+    "quarterly-planning"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Product Strategy",
+    "shortDescription": "Create and review strategy, OKRs, and roadmaps.",
+    "longDescription": "Product Strategy packages skills for the Vision to Strategy to OKRs to Now-Next-Later Roadmap workflow. Use it to run discovery, generate outcome-oriented OKRs, build value-themed roadmaps, and audit existing strategy artifacts.",
+    "developerName": "ipfans",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/ipfans/open-skills",
+    "defaultPrompt": [
+      "Create outcome-oriented OKRs from this strategy.",
+      "Build a Now-Next-Later roadmap from these OKRs.",
+      "Review these OKRs and flag weak key results."
+    ],
+    "screenshots": []
+  }
+}

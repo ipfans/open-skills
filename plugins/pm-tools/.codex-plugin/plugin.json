@@ -1,0 +1,39 @@
+{
+  "name": "pm-tools",
+  "version": "0.1.0",
+  "description": "Product management toolkit for agile teams - user story writing, backlog refinement, and requirements analysis following industry best practices.",
+  "author": {
+    "name": "ipfans",
+    "email": "ipfanscn@gmail.com",
+    "url": "https://github.com/ipfans"
+  },
+  "homepage": "https://github.com/ipfans/open-skills",
+  "repository": "https://github.com/ipfans/open-skills",
+  "license": "MIT",
+  "keywords": [
+    "agile",
+    "user-stories",
+    "product-management",
+    "scrum",
+    "invest"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PM Tools",
+    "shortDescription": "Write INVEST user stories and acceptance criteria.",
+    "longDescription": "PM Tools packages product management skills for agile teams. Use it to turn feature ideas, PRDs, and epics into INVEST-compliant user stories with structured Gherkin acceptance criteria.",
+    "developerName": "ipfans",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/ipfans/open-skills",
+    "defaultPrompt": [
+      "Write INVEST user stories for this feature.",
+      "Break this epic into backlog-ready stories.",
+      "Create Gherkin acceptance criteria for these requirements."
+    ],
+    "screenshots": []
+  }
+}

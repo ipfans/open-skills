@@ -8,7 +8,7 @@ Product management toolkit for agile teams.
 
 Generate INVEST-compliant user stories with Gherkin acceptance criteria from feature descriptions, PRDs, or epics.
 
-**Usage:** Ask Claude to write user stories, break down a feature, or create backlog items. Paste your feature/epic/PRD description and the skill handles the rest.
+**Usage:** Ask Codex or Claude Code to write user stories, break down a feature, or create backlog items. Paste your feature/epic/PRD description and the skill handles the rest.
 
 **Trigger examples:**
 - "Write user stories for this feature"
@@ -17,8 +17,30 @@ Generate INVEST-compliant user stories with Gherkin acceptance criteria from fea
 
 ## Installation
 
+Codex:
+
 ```bash
-claude --plugin-dir /path/to/marketplace/plugins/pm-tools
+codex plugin marketplace add ipfans/open-skills
+codex plugin add pm-tools@open-skills
+```
+
+Claude Code:
+
+```shell
+/plugin marketplace add ipfans/open-skills
+/plugin install pm-tools@open-skills
+```
+
+After installing in Codex, invoke the plugin or skill with `@`, or ask naturally:
+
+```text
+Use @pm-tools to write user stories for this feature.
+```
+
+After installing in Claude Code, invoke the skill directly:
+
+```shell
+/pm-tools:user-story
 ```
 
 ## License

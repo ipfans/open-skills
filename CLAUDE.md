@@ -4,21 +4,34 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A **Claude Code plugin marketplace** — a catalog of plugins and skills distributed via `.claude-plugin/marketplace.json`. Users install with:
+A **Codex and Claude Code plugin marketplace** — a catalog of plugins and skills distributed through parallel marketplace metadata.
+
+Codex users install with:
+
+```shell
+codex plugin marketplace add ipfans/open-skills
+codex plugin add <plugin-name>@open-skills
+```
+
+Claude Code users install with:
 
 ```shell
 /plugin marketplace add ipfans/open-skills
 /plugin install <plugin-name>@open-skills
 ```
 
+Codex uses `.agents/plugins/marketplace.json` and `.codex-plugin/plugin.json`. Claude Code uses `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json`. Keep both surfaces aligned.
+
 This is a markdown-and-JSON repo with no runtime code, no build step, and no tests.
 
 ## Structure
 
 ```
-.claude-plugin/marketplace.json    # Marketplace catalog (name, owner, plugins array)
+.agents/plugins/marketplace.json   # Codex marketplace catalog
+.claude-plugin/marketplace.json    # Claude Code marketplace catalog
 plugins/<plugin-name>/
-  .claude-plugin/plugin.json       # Plugin manifest (name, version, description)
+  .codex-plugin/plugin.json        # Codex plugin manifest
+  .claude-plugin/plugin.json       # Claude Code plugin manifest
   skills/<skill-name>/
     SKILL.md                       # Skill definition (YAML frontmatter + instructions)
     references/                    # Detailed docs loaded on demand
@@ -26,10 +39,11 @@ plugins/<plugin-name>/
 
 ## Adding a new plugin
 
-1. Create `plugins/<plugin-name>/.claude-plugin/plugin.json` with at least `name` and `version`
-2. Create skills under `plugins/<plugin-name>/skills/<skill-name>/SKILL.md`
-3. Add a plugin entry to `.claude-plugin/marketplace.json` in the `plugins` array with `name` and `source: "./plugins/<plugin-name>"`
-4. Update `README.md` to list the new plugin
+1. Create `plugins/<plugin-name>/.codex-plugin/plugin.json` with at least `name`, `version`, `description`, `skills`, and `interface`
+2. Create matching `plugins/<plugin-name>/.claude-plugin/plugin.json` metadata for Claude Code
+3. Create skills under `plugins/<plugin-name>/skills/<skill-name>/SKILL.md`
+4. Add plugin entries to both `.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json`
+5. Update `README.md` to list the new plugin
 
 ## Skill conventions
 
@@ -40,22 +54,36 @@ plugins/<plugin-name>/
 
 ## Local testing
 
+Codex:
+
+```shell
+tmpdir=$(mktemp -d)
+CODEX_HOME="$tmpdir" codex plugin marketplace add . --json
+CODEX_HOME="$tmpdir" codex plugin add <plugin-name>@open-skills --json
+```
+
+Codex full marketplace:
+
+```shell
+tmpdir=$(mktemp -d)
+CODEX_HOME="$tmpdir" codex plugin marketplace add . --json
+CODEX_HOME="$tmpdir" codex plugin list --available --json --marketplace open-skills
+CODEX_HOME="$tmpdir" codex plugin add <plugin-name>@open-skills --json
+```
+
+Claude Code:
+
 ```shell
 claude --plugin-dir ./plugins/<plugin-name>
 ```
 
-Or test the full marketplace:
+Validate JSON with:
 
 ```shell
-/plugin marketplace add ./
-/plugin install <plugin-name>@open-skills
-```
-
-Validate with:
-
-```shell
-claude plugin validate .
-claude plugin validate ./plugins/<plugin-name>
+jq . .agents/plugins/marketplace.json
+jq . plugins/<plugin-name>/.codex-plugin/plugin.json
+jq . .claude-plugin/marketplace.json
+jq . plugins/<plugin-name>/.claude-plugin/plugin.json
 ```
 
 ## Conventions
@@ -67,4 +95,5 @@ claude plugin validate ./plugins/<plugin-name>
 ## Reference
 
 - @plugins/pm-tools/skills/user-story/SKILL.md — example of a well-structured skill
-- Official docs: https://code.claude.com/docs/en/plugin-marketplaces
+- Official Codex docs: https://developers.openai.com/codex/plugins/build
+- Official Claude Code docs: https://code.claude.com/docs/en/plugin-marketplaces
