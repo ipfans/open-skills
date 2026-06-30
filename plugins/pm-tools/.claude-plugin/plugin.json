@@ -1,0 +1,10 @@
+{
+  "name": "pm-tools",
+  "version": "0.1.0",
+  "description": "Product management toolkit for agile teams — user story writing, backlog refinement, and requirements analysis following industry best practices.",
+  "author": {
+    "name": "ipfans",
+    "email": "ipfanscn@gmail.com"
+  },
+  "keywords": ["agile", "user-stories", "product-management", "scrum", "invest"]
+}

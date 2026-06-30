@@ -1,0 +1,21 @@
+{
+  "name": "open-skills",
+  "description": "Open marketplace of Claude Code skills and plugins for product management, agile workflows, and more.",
+  "owner": {
+    "name": "ipfans",
+    "email": "ipfanscn@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "pm-tools",
+      "source": "./plugins/pm-tools",
+      "description": "Product management toolkit for agile teams — user story writing, backlog refinement, and requirements analysis following industry best practices.",
+      "version": "0.1.0",
+      "author": {
+        "name": "ipfans"
+      },
+      "keywords": ["agile", "user-stories", "product-management", "scrum", "invest"],
+      "category": "product-management"
+    }
+  ]
+}
